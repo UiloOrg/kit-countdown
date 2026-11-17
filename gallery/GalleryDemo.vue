@@ -1,0 +1,17 @@
+<script setup lang="ts">
+import { UCountdown } from '@uilo/kit-countdown';
+
+const target = Date.now() + 90_061_000;
+</script>
+
+<template>
+  <div class="demo-gallery">
+    <UCountdown :target="target" format="DD:HH:mm:ss" />
+  </div>
+</template>
+
+<style scoped>
+.demo-gallery {
+  font-size: var(--uilo-font-size-14);
+}
+</style>

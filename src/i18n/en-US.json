@@ -1,0 +1,12 @@
+{
+  "meta.title": "Countdown",
+  "meta.description": "Remaining time from a target timestamp with days/hours/minutes/seconds, format placeholders, custom interval, start/pause and a finish event.",
+  "props.target": "Target time: millisecond timestamp, Date or ISO string.",
+  "props.format": "Format with DD/HH/mm/ss placeholders.",
+  "props.interval": "Update interval in milliseconds.",
+  "props.autoStart": "Whether to start automatically.",
+  "events.change": "Emitted when the remaining time changes.",
+  "events.finish": "Emitted when the countdown finishes.",
+  "slots.default": "Custom display with remaining units in scope.",
+  "examples.BasicDemo": "Countdown with days"
+}
