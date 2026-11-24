@@ -1,22 +1,19 @@
 # UCountdown Countdown
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-countdown/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Remaining time from a target timestamp with days/hours/minutes/seconds, format placeholders, custom interval, start/pause and a finish event.
 
 - Category：Data Display
 - Since：0.1.0
+- Repository：[UiloOrg/kit-countdown](https://github.com/UiloOrg/kit-countdown)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-countdown
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-countdown/style.css';
 ```
 
 ## Usage
@@ -42,16 +39,20 @@ const target = Date.now() + 90_061_000;
 </style>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Countdown with days
+
 ## API
 
 ### Props
 
-| Prop         | Type      | Default      | Description                           |
-| ------------ | --------- | ------------ | ------------------------------------- |
-| `target`     | `number   | Date         | string`                               | `—` | Target time: millisecond timestamp, Date or ISO string. |
-| `format?`    | `string`  | `'HH:mm:ss'` | Format with DD/HH/mm/ss placeholders. |
-| `interval?`  | `number`  | `1000`       | Update interval in milliseconds.      |
-| `autoStart?` | `boolean` | `true`       | Whether to start automatically.       |
+| Prop         | Type                       | Default      | Description                                             |
+| ------------ | -------------------------- | ------------ | ------------------------------------------------------- |
+| `target`     | `number \| Date \| string` | `—`          | Target time: millisecond timestamp, Date or ISO string. |
+| `format?`    | `string`                   | `'HH:mm:ss'` | Format with DD/HH/mm/ss placeholders.                   |
+| `interval?`  | `number`                   | `1000`       | Update interval in milliseconds.                        |
+| `autoStart?` | `boolean`                  | `true`       | Whether to start automatically.                         |
 
 ### Events
 
@@ -60,12 +61,30 @@ const target = Date.now() + 90_061_000;
 | `change` | `[units: CountdownUnits]` | Emitted when the remaining time changes. |
 | `finish` | `[]`                      | Emitted when the countdown finishes.     |
 
+### Exposed API
+
+| Method    | Type         | Description          |
+| --------- | ------------ | -------------------- |
+| `start`   | `() => void` | Start the countdown. |
+| `pause`   | `() => void` | Pause the countdown. |
+| `restart` | `() => void` | Reset and restart.   |
+
 ### Slots
 
-| Slot      | Description                                   |
-| --------- | --------------------------------------------- |
-| `default` | Custom display with remaining units in scope. |
+| Slot      | Payload | Description                                   |
+| --------- | ------- | --------------------------------------------- |
+| `default` | —       | Custom display with remaining units in scope. |
 
-## Examples
+### Type definitions
 
-- `BasicDemo.en-US.vue`: Countdown with days
+#### `CountdownUnits`
+
+Countdown units.
+
+| Field     | Type     | Default | Description                   |
+| --------- | -------- | ------- | ----------------------------- |
+| `days`    | `number` | `—`     | Days.                         |
+| `hours`   | `number` | `—`     | Hours (0-23).                 |
+| `minutes` | `number` | `—`     | Minutes (0-59).               |
+| `seconds` | `number` | `—`     | Seconds (0-59).               |
+| `total`   | `number` | `—`     | Total remaining milliseconds. |
