@@ -62,3 +62,17 @@ export interface Slots {
    * @en Custom display with remaining units in scope. */
   default?: (scope: CountdownUnits) => unknown;
 }
+
+/** 倒计时暴露。
+ * @en Countdown expose. */
+export interface Expose {
+  /** 开始倒计时。
+   * @en Start the countdown. */
+  start: () => void;
+  /** 暂停倒计时。
+   * @en Pause the countdown. */
+  pause: () => void;
+  /** 重置并重新开始。
+   * @en Reset and restart. */
+  restart: () => void;
+}
