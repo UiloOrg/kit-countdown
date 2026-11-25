@@ -8,7 +8,7 @@
 
 - 包名：`@uilo/kit-countdown`
 - 组件：`UCountdown`，分类：`data`
-- 文档：`README.md` / `README.en.md` 由 `pnpm docs:gen` 生成，禁止手改。
+- 文档：`README.md`（英文）/ `README.zh-CN.md`（中文） 由 `pnpm docs:gen` 生成，禁止手改。
 
 ## 命令
 

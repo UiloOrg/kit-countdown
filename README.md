@@ -1,22 +1,22 @@
-# UCountdown 倒计时
+# UCountdown Countdown
 
-简体中文 | [English](https://github.com/UiloOrg/kit-countdown/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-countdown/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-按目标时间计算剩余时间，支持天数/时分秒、格式占位、自定义间隔、开始/暂停/继续与结束事件。
+Remaining time from a target timestamp with days/hours/minutes/seconds, format placeholders, custom interval, start/pause and a finish event.
 
-- 分类：数据展示
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-countdown](https://github.com/UiloOrg/kit-countdown)
+- Category：Data Display
+- Since：0.1.0
+- Repository：[UiloOrg/kit-countdown](https://github.com/UiloOrg/kit-countdown)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-countdown
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -27,7 +27,7 @@ const target = Date.now() + 90_061_000;
 
 <template>
   <div class="demo-countdown">
-    <UCountdown :target="target" format="DD 天 HH:mm:ss" />
+    <UCountdown :target="target" format="DD d HH:mm:ss" />
   </div>
 </template>
 
@@ -39,52 +39,52 @@ const target = Date.now() + 90_061_000;
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
+- `BasicDemo.en-US.vue`: Countdown with days
 
 ## API
 
-### 属性
+### Props
 
-| 属性         | 类型                       | 默认值       | 说明                                       |
-| ------------ | -------------------------- | ------------ | ------------------------------------------ |
-| `target`     | `number \| Date \| string` | `—`          | 目标时间：毫秒时间戳、Date 或 ISO 字符串。 |
-| `format?`    | `string`                   | `'HH:mm:ss'` | 展示格式，支持 DD/HH/mm/ss 占位。          |
-| `interval?`  | `number`                   | `1000`       | 更新间隔（毫秒）。                         |
-| `autoStart?` | `boolean`                  | `true`       | 是否自动开始。                             |
+| Prop         | Type                       | Default      | Description                                             |
+| ------------ | -------------------------- | ------------ | ------------------------------------------------------- |
+| `target`     | `number \| Date \| string` | `—`          | Target time: millisecond timestamp, Date or ISO string. |
+| `format?`    | `string`                   | `'HH:mm:ss'` | Format with DD/HH/mm/ss placeholders.                   |
+| `interval?`  | `number`                   | `1000`       | Update interval in milliseconds.                        |
+| `autoStart?` | `boolean`                  | `true`       | Whether to start automatically.                         |
 
-### 事件
+### Events
 
-| 事件     | 参数                      | 说明           |
-| -------- | ------------------------- | -------------- |
-| `change` | `[units: CountdownUnits]` | 剩余时间变化。 |
-| `finish` | `[]`                      | 倒计时结束。   |
+| Event    | Payload                   | Description                              |
+| -------- | ------------------------- | ---------------------------------------- |
+| `change` | `[units: CountdownUnits]` | Emitted when the remaining time changes. |
+| `finish` | `[]`                      | Emitted when the countdown finishes.     |
 
-### 实例方法
+### Exposed API
 
-| 方法      | 类型         | 说明             |
-| --------- | ------------ | ---------------- |
-| `start`   | `() => void` | 开始倒计时。     |
-| `pause`   | `() => void` | 暂停倒计时。     |
-| `restart` | `() => void` | 重置并重新开始。 |
+| Method    | Type         | Description          |
+| --------- | ------------ | -------------------- |
+| `start`   | `() => void` | Start the countdown. |
+| `pause`   | `() => void` | Pause the countdown. |
+| `restart` | `() => void` | Reset and restart.   |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数 | 说明                           |
-| --------- | ---- | ------------------------------ |
-| `default` | —    | 自定义展示，scope 为剩余单位。 |
+| Slot      | Payload | Description                                   |
+| --------- | ------- | --------------------------------------------- |
+| `default` | —       | Custom display with remaining units in scope. |
 
-### 类型定义
+### Type definitions
 
 #### `CountdownUnits`
 
-倒计时单位。
+Countdown units.
 
-| 字段      | 类型     | 默认值 | 说明             |
-| --------- | -------- | ------ | ---------------- |
-| `days`    | `number` | `—`    | 天数。           |
-| `hours`   | `number` | `—`    | 小时数（0-23）。 |
-| `minutes` | `number` | `—`    | 分钟数（0-59）。 |
-| `seconds` | `number` | `—`    | 秒数（0-59）。   |
-| `total`   | `number` | `—`    | 剩余毫秒总数。   |
+| Field     | Type     | Default | Description                   |
+| --------- | -------- | ------- | ----------------------------- |
+| `days`    | `number` | `—`     | Days.                         |
+| `hours`   | `number` | `—`     | Hours (0-23).                 |
+| `minutes` | `number` | `—`     | Minutes (0-59).               |
+| `seconds` | `number` | `—`     | Seconds (0-59).               |
+| `total`   | `number` | `—`     | Total remaining milliseconds. |
