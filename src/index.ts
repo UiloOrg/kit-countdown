@@ -5,4 +5,4 @@ export type {
   Expose as CountdownExpose,
   Props as CountdownProps,
   Slots as CountdownSlots,
-} from './countdown.types';
+} from './UCountdown.vue';

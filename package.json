@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-countdown",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo 前端数据 UCountdown 倒计时",
   "type": "module",
   "main": "./dist/index.js",
@@ -80,5 +80,9 @@
   "dependencies": {
     "@uilo/kit-tokens": "^0.1.1",
     "@uilo/kit-style": "^0.1.0"
+  },
+  "uilo": {
+    "name": "UCountdown",
+    "since": "0.1.0"
   }
 }
