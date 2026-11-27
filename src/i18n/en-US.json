@@ -8,5 +8,8 @@
   "events.change": "Emitted when the remaining time changes.",
   "events.finish": "Emitted when the countdown finishes.",
   "slots.default": "Custom display with remaining units in scope.",
-  "examples.BasicDemo": "Countdown with days"
+  "examples.BasicDemo": "Countdown with days",
+  "examples.SegmentsDemo": "Segmented cards",
+  "examples.ControlsDemo": "Controls and finish state",
+  "examples.RollDemo": "Rolling digits"
 }

@@ -1,4 +1,7 @@
 {
   "meta.title": "倒计时",
-  "meta.description": "按目标时间计算剩余时间，支持天数/时分秒、格式占位、自定义间隔、开始/暂停/继续与结束事件。"
+  "meta.description": "按目标时间计算剩余时间，支持天数/时分秒、格式占位、自定义间隔、开始/暂停/继续与结束事件。",
+  "examples.SegmentsDemo": "分段卡片样式",
+  "examples.ControlsDemo": "控制与结束状态",
+  "examples.RollDemo": "数字滚动"
 }

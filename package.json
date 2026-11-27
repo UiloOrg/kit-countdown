@@ -27,7 +27,7 @@
     "test:coverage": "vitest run --coverage --coverage.reportsDirectory=coverage --coverage.reporter=json-summary --coverage.reporter=text",
     "format:check": "prettier --check .",
     "prepare": "simple-git-hooks",
-    "test:rules": "uilo-rules check",
+    "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check",
     "ci": "uilo-ci",
     "dev": "vite build --watch",
     "test:watch": "vitest",
@@ -38,10 +38,12 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@number-flow/vue": "^0.5.2",
     "@playwright/test": "^1.49.1",
     "@uilo/cli-config": "^0.1.1",
     "@uilo/cli-docs": "^0.2.0",
     "@uilo/cli-rules": "^0.1.0",
+    "@uilo/kit-button": "^0.2.0",
     "@uilo/lint-config": "^0.1.1",
     "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",
@@ -74,7 +76,6 @@
     "url": "https://github.com/UiloOrg/kit-countdown.git"
   },
   "publishConfig": {
-    "registry": "http://localhost:4873",
     "access": "restricted"
   },
   "dependencies": {
@@ -83,6 +84,12 @@
   },
   "uilo": {
     "name": "UCountdown",
-    "since": "0.1.0"
+    "since": "0.1.0",
+    "examplesOrder": [
+      "BasicDemo",
+      "SegmentsDemo",
+      "ControlsDemo",
+      "RollDemo"
+    ]
   }
 }
