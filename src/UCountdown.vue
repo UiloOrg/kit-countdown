@@ -43,6 +43,23 @@ export interface Props {
    * @en Whether to start automatically.
    */
   autoStart?: boolean;
+  /**
+   * 是否从目标时间正向计时。
+   * @default false
+   * @en Whether to count up from the target time.
+   */
+  countup?: boolean;
+  /**
+   * 计时器可访问名称。
+   * @en Accessible name for the timer.
+   */
+  label?: string;
+  /**
+   * 屏幕阅读器播报策略。
+   * @default 'off'
+   * @en Screen reader announcement policy.
+   */
+  live?: 'off' | 'polite' | 'assertive';
 }
 
 /** 倒计时事件。
@@ -62,6 +79,12 @@ export interface Slots {
   /** 自定义展示，scope 为剩余单位。
    * @en Custom display with remaining units in scope. */
   default?: (scope: CountdownUnits) => unknown;
+  /** 前缀内容。
+   * @en Prefix content. */
+  prefix?: () => unknown;
+  /** 后缀内容。
+   * @en Suffix content. */
+  suffix?: () => unknown;
 }
 
 /** 倒计时暴露。
@@ -86,15 +109,22 @@ const props = withDefaults(defineProps<Props>(), {
   format: 'HH:mm:ss',
   interval: 1000,
   autoStart: true,
+  countup: false,
+  label: '',
+  live: 'off',
 });
 const emit = defineEmits<Emits>();
 defineSlots<Slots>();
 
 const targetMs = computed(() => {
   const value = props.target;
-  if (value instanceof Date) return value.getTime();
-  if (typeof value === 'number') return value;
-  return new Date(value).getTime();
+  const parsed =
+    value instanceof Date
+      ? value.getTime()
+      : typeof value === 'number'
+        ? value
+        : new Date(value).getTime();
+  return Number.isFinite(parsed) ? parsed : Date.now();
 });
 
 const remaining = ref(0);
@@ -128,9 +158,12 @@ const clearTimer = (): void => {
 };
 
 const tick = (): void => {
-  remaining.value = Math.max(0, targetMs.value - Date.now());
+  const now = Date.now();
+  remaining.value = props.countup
+    ? Math.max(0, now - targetMs.value)
+    : Math.max(0, targetMs.value - now);
   emit('change', units.value);
-  if (remaining.value <= 0) {
+  if (!props.countup && remaining.value <= 0) {
     running = false;
     clearTimer();
     emit('finish');
@@ -172,8 +205,15 @@ defineExpose({ start, pause, restart });
 </script>
 
 <template>
-  <span class="u-countdown" role="timer" aria-live="off">
+  <span
+    class="u-countdown"
+    role="timer"
+    :aria-live="live"
+    v-bind="label ? { 'aria-label': label } : {}"
+  >
+    <span v-if="$slots.prefix" class="u-countdown__affix"><slot name="prefix" /></span>
     <slot v-bind="units">{{ text }}</slot>
+    <span v-if="$slots.suffix" class="u-countdown__affix"><slot name="suffix" /></span>
   </span>
 </template>
 
@@ -182,5 +222,9 @@ defineExpose({ start, pause, restart });
   color: var(--uilo-color-text-primary);
   font-family: var(--uilo-font-sans);
   font-variant-numeric: tabular-nums;
+}
+
+.u-countdown__affix {
+  margin: 0 var(--uilo-space-1);
 }
 </style>

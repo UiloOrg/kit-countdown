@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-按目标时间计算剩余时间，支持天数/时分秒、格式占位、自定义间隔、开始/暂停/继续与结束事件。
+按目标时间计算剩余或已用时间，支持天数/时分秒、格式占位、自定义间隔、开始/暂停/继续与结束事件。
 
 - 分类：数据展示
 - 起始版本：0.1.0
@@ -25,23 +25,55 @@ import { UCountdown } from '@uilo/kit-countdown';
 
 ## 示例
 
-### 基础用法
+### 倒计时与正计时
 
 ```vue
 <script setup lang="ts">
 import { UCountdown } from '@uilo/kit-countdown';
 
 const target = Date.now() + 90_061_000;
+const startedAt = Date.now() - 65_000;
 </script>
 
 <template>
-  <div class="demo-countdown">
-    <UCountdown :target="target" format="DD 天 HH:mm:ss" />
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">倒计时</h3>
+      <UCountdown :target="target" format="DD 天 HH:mm:ss" label="活动倒计时" live="polite">
+        <template #prefix>剩余</template>
+        <template #suffix>结束</template>
+      </UCountdown>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">正计时</h3>
+      <UCountdown :target="startedAt" countup format="HH:mm:ss" label="已运行时间" />
+    </section>
   </div>
 </template>
 
 <style scoped>
-.demo-countdown {
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.u-countdown {
   color: var(--uilo-color-text-primary);
   font-size: var(--uilo-font-size-14);
 }
@@ -492,12 +524,15 @@ const format = { minimumIntegerDigits: 2, useGrouping: false };
 
 ### 属性
 
-| 属性         | 类型                       | 默认值       | 说明                                       |
-| ------------ | -------------------------- | ------------ | ------------------------------------------ |
-| `target`     | `number \| Date \| string` | `—`          | 目标时间：毫秒时间戳、Date 或 ISO 字符串。 |
-| `format?`    | `string`                   | `'HH:mm:ss'` | 展示格式，支持 DD/HH/mm/ss 占位。          |
-| `interval?`  | `number`                   | `1000`       | 更新间隔（毫秒）。                         |
-| `autoStart?` | `boolean`                  | `true`       | 是否自动开始。                             |
+| 属性         | 类型                               | 默认值       | 说明                                       |
+| ------------ | ---------------------------------- | ------------ | ------------------------------------------ |
+| `target`     | `number \| Date \| string`         | `—`          | 目标时间：毫秒时间戳、Date 或 ISO 字符串。 |
+| `format?`    | `string`                           | `'HH:mm:ss'` | 展示格式，支持 DD/HH/mm/ss 占位。          |
+| `interval?`  | `number`                           | `1000`       | 更新间隔（毫秒）。                         |
+| `autoStart?` | `boolean`                          | `true`       | 是否自动开始。                             |
+| `countup?`   | `boolean`                          | `false`      | 是否从目标时间正向计时。                   |
+| `label?`     | `string`                           | `—`          | 计时器可访问名称。                         |
+| `live?`      | `'off' \| 'polite' \| 'assertive'` | `'off'`      | 屏幕阅读器播报策略。                       |
 
 ### 事件
 
@@ -519,6 +554,8 @@ const format = { minimumIntegerDigits: 2, useGrouping: false };
 | 插槽      | 参数 | 说明                           |
 | --------- | ---- | ------------------------------ |
 | `default` | —    | 自定义展示，scope 为剩余单位。 |
+| `prefix`  | —    | 前缀内容。                     |
+| `suffix`  | —    | 后缀内容。                     |
 
 ### 类型定义
 

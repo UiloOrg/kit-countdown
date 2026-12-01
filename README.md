@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-countdown/blob/main/READ
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-Remaining time from a target timestamp with days/hours/minutes/seconds, format placeholders, custom interval, start/pause and a finish event.
+Remaining or elapsed time from a target timestamp with days/hours/minutes/seconds, format placeholders, custom interval, start/pause and a finish event.
 
 - Category：Data Display
 - Since：0.1.0
@@ -25,23 +25,55 @@ import { UCountdown } from '@uilo/kit-countdown';
 
 ## Examples
 
-### Countdown with days
+### Countdown and count up
 
 ```vue
 <script setup lang="ts">
 import { UCountdown } from '@uilo/kit-countdown';
 
 const target = Date.now() + 90_061_000;
+const startedAt = Date.now() - 65_000;
 </script>
 
 <template>
-  <div class="demo-countdown">
-    <UCountdown :target="target" format="DD d HH:mm:ss" />
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Countdown</h3>
+      <UCountdown :target="target" format="DD d HH:mm:ss" label="Event countdown" live="polite">
+        <template #prefix>Ends in</template>
+        <template #suffix>left</template>
+      </UCountdown>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Count up</h3>
+      <UCountdown :target="startedAt" countup format="HH:mm:ss" label="Elapsed time" />
+    </section>
   </div>
 </template>
 
 <style scoped>
-.demo-countdown {
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.u-countdown {
   color: var(--uilo-color-text-primary);
   font-size: var(--uilo-font-size-14);
 }
@@ -492,19 +524,22 @@ const format = { minimumIntegerDigits: 2, useGrouping: false };
 
 ### Props
 
-| Prop         | Type                       | Default      | Description                                             |
-| ------------ | -------------------------- | ------------ | ------------------------------------------------------- |
-| `target`     | `number \| Date \| string` | `—`          | Target time: millisecond timestamp, Date or ISO string. |
-| `format?`    | `string`                   | `'HH:mm:ss'` | Format with DD/HH/mm/ss placeholders.                   |
-| `interval?`  | `number`                   | `1000`       | Update interval in milliseconds.                        |
-| `autoStart?` | `boolean`                  | `true`       | Whether to start automatically.                         |
+| Prop         | Type                               | Default      | Description                                                                          |
+| ------------ | ---------------------------------- | ------------ | ------------------------------------------------------------------------------------ |
+| `target`     | `number \| Date \| string`         | `—`          | Target time: millisecond timestamp, Date or ISO string; start time when counting up. |
+| `format?`    | `string`                           | `'HH:mm:ss'` | Format with DD/HH/mm/ss placeholders.                                                |
+| `interval?`  | `number`                           | `1000`       | Update interval in milliseconds.                                                     |
+| `autoStart?` | `boolean`                          | `true`       | Whether to start automatically.                                                      |
+| `countup?`   | `boolean`                          | `false`      | Whether to count up from the target time.                                            |
+| `label?`     | `string`                           | `—`          | Accessible name for the timer.                                                       |
+| `live?`      | `'off' \| 'polite' \| 'assertive'` | `'off'`      | Screen reader announcement policy.                                                   |
 
 ### Events
 
-| Event    | Payload                   | Description                              |
-| -------- | ------------------------- | ---------------------------------------- |
-| `change` | `[units: CountdownUnits]` | Emitted when the remaining time changes. |
-| `finish` | `[]`                      | Emitted when the countdown finishes.     |
+| Event    | Payload                   | Description                          |
+| -------- | ------------------------- | ------------------------------------ |
+| `change` | `[units: CountdownUnits]` | Emitted when the time changes.       |
+| `finish` | `[]`                      | Emitted when the countdown finishes. |
 
 ### Exposed API
 
@@ -519,6 +554,8 @@ const format = { minimumIntegerDigits: 2, useGrouping: false };
 | Slot      | Payload | Description                                   |
 | --------- | ------- | --------------------------------------------- |
 | `default` | —       | Custom display with remaining units in scope. |
+| `prefix`  | —       | Prefix content.                               |
+| `suffix`  | —       | Suffix content.                               |
 
 ### Type definitions
 

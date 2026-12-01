@@ -1,8 +1,12 @@
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import UCountdown from '../src/UCountdown.vue';
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('UCountdown', () => {
   it('按目标时间渲染天时分秒', async () => {
@@ -50,5 +54,35 @@ describe('UCountdown', () => {
     await vi.waitFor(() => {
       expect(wrapper.emitted('change')?.length ?? 0).toBeGreaterThan(count);
     });
+  });
+
+  it('正向计时持续推进且不发 finish', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));
+    const target = Date.now() - 5_000;
+    const wrapper = mount(UCountdown, { props: { target, countup: true, interval: 1000 } });
+    vi.advanceTimersByTime(3_000);
+    await nextTick();
+    const last = wrapper.emitted('change')?.at(-1)?.[0] as { total: number };
+    expect(last.total).toBeGreaterThanOrEqual(8_000);
+    expect(wrapper.emitted('finish')).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it('渲染前后缀并暴露标签与播报策略', () => {
+    const wrapper = mount(UCountdown, {
+      props: { target: Date.now() + 60_000, label: '活动倒计时', live: 'polite' },
+      slots: { prefix: () => '剩余', suffix: () => '结束' },
+    });
+    expect(wrapper.attributes('aria-label')).toBe('活动倒计时');
+    expect(wrapper.attributes('aria-live')).toBe('polite');
+    expect(wrapper.text()).toMatch(/^剩余\d{2}:\d{2}:\d{2}结束$/);
+  });
+
+  it('非法目标时间回退为 0 而不是 NaN', async () => {
+    const wrapper = mount(UCountdown, { props: { target: 'not-a-date', format: 'HH:mm:ss' } });
+    await nextTick();
+    expect(wrapper.text()).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+    expect(wrapper.text()).not.toContain('NaN');
   });
 });
