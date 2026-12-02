@@ -103,9 +103,10 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   format: 'HH:mm:ss',
   interval: 1000,
   autoStart: true,
@@ -114,6 +115,7 @@ const props = withDefaults(defineProps<Props>(), {
   live: 'off',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UCountdown', rawProps);
 defineSlots<Slots>();
 
 const targetMs = computed(() => {

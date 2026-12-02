@@ -531,7 +531,7 @@ const format = { minimumIntegerDigits: 2, useGrouping: false };
 | `interval?`  | `number`                           | `1000`       | Update interval in milliseconds.                                                     |
 | `autoStart?` | `boolean`                          | `true`       | Whether to start automatically.                                                      |
 | `countup?`   | `boolean`                          | `false`      | Whether to count up from the target time.                                            |
-| `label?`     | `string`                           | `—`          | Accessible name for the timer.                                                       |
+| `label?`     | `string`                           | `''`         | Accessible name for the timer.                                                       |
 | `live?`      | `'off' \| 'polite' \| 'assertive'` | `'off'`      | Screen reader announcement policy.                                                   |
 
 ### Events

@@ -531,7 +531,7 @@ const format = { minimumIntegerDigits: 2, useGrouping: false };
 | `interval?`  | `number`                           | `1000`       | 更新间隔（毫秒）。                         |
 | `autoStart?` | `boolean`                          | `true`       | 是否自动开始。                             |
 | `countup?`   | `boolean`                          | `false`      | 是否从目标时间正向计时。                   |
-| `label?`     | `string`                           | `—`          | 计时器可访问名称。                         |
+| `label?`     | `string`                           | `''`         | 计时器可访问名称。                         |
 | `live?`      | `'off' \| 'polite' \| 'assertive'` | `'off'`      | 屏幕阅读器播报策略。                       |
 
 ### 事件

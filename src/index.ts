@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UCountdown } from './UCountdown.vue';
 export type {
   CountdownUnits,
