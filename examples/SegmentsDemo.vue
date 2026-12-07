@@ -59,7 +59,7 @@ const stateLabel = (total: number): string =>
 .countdown-showcase {
   display: grid;
   gap: var(--uilo-space-3);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .countdown-showcase__caption {
@@ -75,7 +75,7 @@ const stateLabel = (total: number): string =>
   display: grid;
   gap: var(--uilo-space-4);
   padding: var(--uilo-space-6);
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-xl);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-sm);
@@ -94,7 +94,7 @@ const stateLabel = (total: number): string =>
   gap: var(--uilo-space-1);
   min-width: var(--uilo-space-16);
   padding: var(--uilo-space-3) var(--uilo-space-2);
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-subtle);
 }

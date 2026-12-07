@@ -340,7 +340,7 @@ const replay = (): void => {
 .countdown-controls {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: 360px;
+  max-width: min(100%, 360px);
   padding: var(--uilo-space-6);
   border: 1px solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-xl);

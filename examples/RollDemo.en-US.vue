@@ -44,7 +44,7 @@ const format = { minimumIntegerDigits: 2, useGrouping: false };
 .countdown-roll {
   display: grid;
   gap: var(--uilo-space-3);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .countdown-roll__caption {
@@ -55,7 +55,7 @@ const format = { minimumIntegerDigits: 2, useGrouping: false };
 .countdown-roll__timer {
   display: block;
   padding: var(--uilo-space-6);
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-xl);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-sm);
