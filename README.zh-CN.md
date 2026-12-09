@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UCountdown 倒计时
 
 [English](https://github.com/UiloOrg/kit-countdown/blob/main/README.md) | 简体中文
@@ -144,7 +151,7 @@ const stateLabel = (total: number): string =>
 .countdown-showcase {
   display: grid;
   gap: var(--uilo-space-3);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .countdown-showcase__caption {
@@ -160,7 +167,7 @@ const stateLabel = (total: number): string =>
   display: grid;
   gap: var(--uilo-space-4);
   padding: var(--uilo-space-6);
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-xl);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-sm);
@@ -179,7 +186,7 @@ const stateLabel = (total: number): string =>
   gap: var(--uilo-space-1);
   min-width: var(--uilo-space-16);
   padding: var(--uilo-space-3) var(--uilo-space-2);
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-subtle);
 }
@@ -340,9 +347,9 @@ const replay = (): void => {
 .countdown-controls {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: min(100%, 360px);
+  max-width: min(100%, var(--uilo-size-360));
   padding: var(--uilo-space-6);
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-xl);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-sm);
@@ -466,7 +473,7 @@ const format = { minimumIntegerDigits: 2, useGrouping: false };
 .countdown-roll {
   display: grid;
   gap: var(--uilo-space-3);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .countdown-roll__caption {
@@ -477,7 +484,7 @@ const format = { minimumIntegerDigits: 2, useGrouping: false };
 .countdown-roll__timer {
   display: block;
   padding: var(--uilo-space-6);
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-xl);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-sm);
