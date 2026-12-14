@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-countdown/blob/main/READ
 
 Remaining or elapsed time from a target timestamp with days/hours/minutes/seconds, format placeholders, custom interval, start/pause and a finish event.
 
-- Category：Data Display
-- Since：0.1.0
-- Repository：[UiloOrg/kit-countdown](https://github.com/UiloOrg/kit-countdown)
-- Documentation：[uilo.dev/components/countdown](https://uilo.dev/components/countdown)
+- Category: Data Display
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-countdown](https://github.com/UiloOrg/kit-countdown)
+- Documentation: [uiloorg.github.io/kit/components/countdown](https://uiloorg.github.io/kit/components/countdown)
 
 ## Install
 
