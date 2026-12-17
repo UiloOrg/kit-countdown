@@ -39,3 +39,33 @@ test('countdown：倒计时、正计时、控制与自定义展示', async ({ pa
 
   expect(errors).toEqual([]);
 });
+
+test('countdown：日期/字符串目标、结束、暂停重启与受控暴露', async ({ page }, testInfo) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  await expect(page.locator('#app > *')).not.toHaveCount(0);
+
+  const coverage = page.locator('#coverage');
+  await expect(coverage.locator('#countdown-date')).toHaveText(/^\d{2}:\d{2}:\d{2}$/);
+  await expect(coverage.locator('#countdown-string')).toHaveText(/^\d{2}:\d{2}:\d{2}$/);
+  await expect(coverage.locator('#countdown-finish-state')).toHaveText('finished');
+  await captureStep(page, testInfo, '05-date-string-finish', { selector: '#coverage' });
+
+  const manual = coverage.locator('#countdown-manual');
+  await coverage.locator('#countdown-start').click();
+  await expect(manual).toHaveText(/\d{2}:\d{2}:\d{2}/);
+  await coverage.locator('#countdown-retarget').click();
+  await expect(manual).toHaveText(/\d{2}:\d{2}:\d{2}/);
+  await coverage.locator('#countdown-pause').click();
+  await coverage.locator('#countdown-restart').click();
+  await expect(manual).toHaveText(/\d{2}:\d{2}:\d{2}/);
+  await captureStep(page, testInfo, '06-manual-controls', { selector: '#coverage' });
+
+  const controls = page.locator('#controls');
+  await controls.getByRole('button', { name: '重新开始' }).click();
+  await expect(controls.getByRole('button', { name: '暂停' })).toBeEnabled();
+  await captureStep(page, testInfo, '07-controls-replay', { selector: '#controls' });
+
+  expect(errors).toEqual([]);
+});

@@ -5,6 +5,8 @@ import ControlsDemo from '../../examples/ControlsDemo.vue';
 import RollDemo from '../../examples/RollDemo.vue';
 import SegmentsDemo from '../../examples/SegmentsDemo.vue';
 
+import CoverageDemo from './CoverageDemo.vue';
+
 const App = defineComponent({
   setup() {
     return () =>
@@ -13,6 +15,7 @@ const App = defineComponent({
         h('section', { id: 'controls' }, [h(ControlsDemo)]),
         h('section', { id: 'segments' }, [h(SegmentsDemo)]),
         h('section', { id: 'roll' }, [h(RollDemo)]),
+        h('section', { id: 'coverage' }, [h(CoverageDemo)]),
       ]);
   },
 });
