@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import UCountdown from '../src/UCountdown.vue';
+import { UCountdown } from '../src';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -15,6 +15,15 @@ describe('UCountdown', () => {
     });
     await nextTick();
     expect(wrapper.text()).toMatch(/^01:01:01:0[01]$/);
+  });
+
+  it('支持 Date 目标时间', async () => {
+    const wrapper = mount(UCountdown, {
+      props: { target: new Date(Date.now() + 90_061_000), format: 'DD:HH:mm:ss' },
+    });
+    await nextTick();
+    expect(wrapper.text()).toMatch(/^01:01:01:0[01]$/);
+    wrapper.unmount();
   });
 
   it('自定义插槽接收剩余单位', () => {
@@ -54,6 +63,32 @@ describe('UCountdown', () => {
     await vi.waitFor(() => {
       expect(wrapper.emitted('change')?.length ?? 0).toBeGreaterThan(count);
     });
+  });
+
+  it('restart 后继续更新', async () => {
+    const wrapper = mount(UCountdown, {
+      props: { target: Date.now() + 60_000, interval: 60_000 },
+    });
+    const exposed = wrapper.vm as unknown as { pause: () => void; restart: () => void };
+    exposed.pause();
+    const count = wrapper.emitted('change')?.length ?? 0;
+    exposed.restart();
+    await vi.waitFor(() => {
+      expect(wrapper.emitted('change')?.length ?? 0).toBeGreaterThan(count);
+    });
+    wrapper.unmount();
+  });
+
+  it('运行中修改目标时间会重新计算', async () => {
+    const wrapper = mount(UCountdown, {
+      props: { target: Date.now() + 60_000, interval: 60_000 },
+    });
+    await wrapper.setProps({ target: Date.now() + 120_000 });
+    await vi.waitFor(() => {
+      const last = wrapper.emitted('change')?.at(-1)?.[0] as { total: number };
+      expect(last.total).toBeGreaterThan(60_000);
+    });
+    wrapper.unmount();
   });
 
   it('正向计时持续推进且不发 finish', async () => {
