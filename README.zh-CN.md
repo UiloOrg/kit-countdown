@@ -12,7 +12,6 @@
 按目标时间计算剩余或已用时间，支持天数/时分秒、格式占位、自定义间隔、开始/暂停/继续与结束事件。
 
 - 分类：数据
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-countdown](https://github.com/UiloOrg/kit-countdown)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/countdown](https://uiloorg.github.io/kit/zh-CN/components/countdown)
 
