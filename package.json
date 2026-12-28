@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-countdown",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "UCountdown countdown component for Uilo data display",
   "type": "module",
   "main": "./dist/index.js",
